@@ -11,8 +11,14 @@ from app.schemas.transcription import TranscriptionResponse
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/uploads", tags=["uploads"])
 
-# Initialize service
-transcription_service = TranscriptionService()
+# Lazy initialize service
+transcription_service = None
+
+def get_transcription_service():
+    global transcription_service
+    if transcription_service is None:
+        transcription_service = TranscriptionService()
+    return transcription_service
 
 
 @router.post("/transcribe", response_model=TranscriptionResponse)
@@ -32,7 +38,8 @@ async def upload_and_transcribe(
         logger.info(f"File saved: {file_path}")
         
         # Create transcription
-        transcription = transcription_service.create_transcription(
+        service = get_transcription_service()
+        transcription = service.create_transcription(
             db=db,
             file_path=file_path,
             filename=file.filename,

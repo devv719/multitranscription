@@ -23,8 +23,8 @@ class TextSummarizer:
         logger.info(f"Loading summarization model on device {device}")
         
         self.summarizer = pipeline(
-            "summarization",
-            model="facebook/bart-large-cnn",
+            "text-generation",
+            model="gpt2",
             device=device,
         )
     
