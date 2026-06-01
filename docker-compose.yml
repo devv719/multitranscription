@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  # ─── Backend (FastAPI) ─────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ai-transcriber-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - model-cache:/root/.cache
+    environment:
+      - WHISPER_MODEL=small
+      - LLM_MODEL=microsoft/Phi-3-mini-4k-instruct
+      - UPLOAD_DIR=/app/uploads
+      - DATABASE_URL=sqlite:///./app.db
+      - MAX_FILE_SIZE_MB=500
+      - CORS_ORIGINS=http://localhost:3000,http://localhost:5173
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # ─── Frontend (React + Nginx) ─────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ai-transcriber-ui
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  model-cache:
+    driver: local

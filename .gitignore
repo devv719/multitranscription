@@ -1,0 +1,63 @@
+# ─── Python ─────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+env/
+.venv/
+*.egg
+
+# ─── Node.js ────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ─── Vite ───────────────────────────────────────────────────────
+frontend/dist/
+
+# ─── Environment Variables ──────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ─── Database ───────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+
+# ─── Uploads ────────────────────────────────────────────────────
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# ─── AI Models Cache ────────────────────────────────────────────
+*.pt
+*.bin
+*.safetensors
+*.onnx
+huggingface/
+
+# ─── IDE ────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ─── Docker ─────────────────────────────────────────────────────
+docker-compose.override.yml
+
+# ─── Misc ───────────────────────────────────────────────────────
+*.log
+*.tmp
+*.bak
+coverage/
+.nyc_output/
